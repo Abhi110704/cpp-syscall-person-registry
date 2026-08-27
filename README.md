@@ -1,20 +1,42 @@
 # OOPD Assignment 1
 
-**Name:** Abhiyanshu Anand
-**Roll Number:** MT26009
+**Name:** Abhiyanshu Anand  
+**Roll Number:** MT26009  
+**Course:** Object-Oriented Programming and Design (OOPD)
 
-This repository contains my work for Assignment 1 of Object-Oriented Programming and Design (OOPD).
+## About the Assignment
 
-The assignment focuses on basic programming practices in C++. The work will be completed step by step, starting with a simple C++ program and gradually moving towards programs using direct system calls, assembly, dynamic memory allocation, and input validation.
+This repository contains my work for Assignment 1 of Object-Oriented Programming and Design.
 
-The assignment includes the following parts:
+The assignment was completed step by step using C++, Linux system calls, NASM assembly, dynamic memory allocation, input validation, and Git/GitHub.
 
-1. Create and maintain the GitHub repository with the required source files.
-2. Write and build a basic C++ program that returns 0 without using the standard libraries.
-3. Use the supplied assembly file and system calls to create a program that takes the user's name and age, asks for confirmation, and displays whether the information was confirmed.
-4. Extend the program to handle multiple names using dynamic memory allocation while preventing overflow.
-5. Extend the program further so that the required number of names can be changed by taking an additional input.
+## Assignment Parts
 
-The supplied files such as `basicIO.cpp`, `basicIO.h`, and `syscall.S` are used as provided. The C++ programs and shell scripts created for the assignment follow the required roll-number naming convention.
+1. Creating and maintaining the GitHub repository.
+2. Writing and building a basic C++ program without using the standard library.
+3. Using the supplied assembly file and direct system calls to take a person's name and age, display the information, and confirm it.
+4. Extending the program to handle multiple persons using dynamic memory allocation.
+5. Extending the program so that the number of persons can be changed after the initial input.
 
-The assignment will be developed using Git commits and branches as required, and the final source code will be submitted according to the given submission guidelines.
+## Files
+
+- `MT26009_main.cpp` - Basic C++ program.
+- `MT26009_part3.cpp` - Implementation of Part 3.
+- `MT26009_part4.cpp` - Implementation of Part 4.
+- `MT26009_part5.cpp` - Implementation of Part 5.
+- `MT26009_build.sh` - Build script.
+- `basicIO.cpp` - Supplied basic I/O implementation.
+- `basicIO.h` - Supplied basic I/O header.
+- `syscall.S` - Assembly implementation of system calls.
+- `README.md` - Assignment documentation.
+
+## Build
+
+The programs are compiled into object files and linked with the supplied NASM assembly file.
+
+Example commands used during development:
+
+```bash
+g++ -c -fno-stack-protector MT26009_part5.cpp -o MT26009_part5.o
+nasm -f elf64 syscall.S -o syscall.o
+g++ -nostdlib -no-pie syscall.o MT26009_part5.o -o MT26009_part5
