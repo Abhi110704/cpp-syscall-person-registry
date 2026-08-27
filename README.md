@@ -107,6 +107,9 @@ The following prompts and questions were used during the development of the assi
 22. "First give me proper readme and then tell me code"
 23. "This is incomplete"
 24. "create a proper notepad file with readme and replace it"
+25. "After that"
+26. "With No Comments Just name and roll no and humanise"
+27. "First give me proper readme and then tell me code"
 
 ### Debugging and Technical Questions
 
