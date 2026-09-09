@@ -4,34 +4,35 @@
 **Roll Number:** MT26009  
 **Course:** Object-Oriented Programming and Design (OOPD)
 
-## About the Assignment
+## About This Assignment
 
 This repository contains my work for Assignment 1 of Object-Oriented Programming and Design (OOPD).
 
-The assignment was completed using C++, Linux system calls, NASM assembly, dynamic memory allocation, input handling, and Git/GitHub for version control. The programs were compiled and tested in a Linux environment using WSL.
+I worked on the assignment using C++, Linux system calls, NASM assembly, dynamic memory allocation, input handling, and Git/GitHub. I used WSL as the Linux environment to compile and test the programs.
 
-## Assignment Parts
+## What I Implemented
 
 ### Part 1: GitHub Repository
 
-A GitHub repository was created and maintained for the assignment using Git. Git branches and commits were used to track the development of the different parts of the assignment.
+I created and maintained the GitHub repository and used Git commits and branches to keep track of my work.
 
 ### Part 2: Basic C++ Program
 
-The required basic C++ program was created and built as part of the assignment.
+I created the required basic C++ program with a `main()` function that returns 0.
 
 ### Part 3: Single Person Information
 
-A program was implemented to take and display information about one person using the supplied system call implementation.
+This part takes information for one person and displays it back to the user.
 
 The program:
 
-- Takes a person's name as input.
-- Takes a person's age as input.
-- Displays the entered name and age.
-- Asks the user to confirm whether the information is correct.
+- Takes the person's name.
+- Takes the person's age.
+- Checks that the age contains digits only.
+- Displays the entered information.
+- Asks the user to confirm the information using `y` or `n`.
 
-Example interaction:
+Example:
 
 ```text
 Enter your name: Anshu
@@ -46,60 +47,42 @@ Information Confirmed.
 
 ### Part 4: Multiple Persons
 
-The program was extended to support information for multiple persons.
+I extended the program so that it can store information for multiple persons.
 
-The program:
+The program first asks for the number of persons, allocates enough memory for them, takes their names and ages, and then displays the stored information.
 
-- Takes the number of persons.
-- Dynamically allocates memory for the required number of persons.
-- Takes the name and age of each person.
-- Displays the details of all entered persons.
-- Releases the allocated memory after use.
+The input is checked so that invalid numeric input and an invalid number of persons are rejected.
 
 ### Part 5: Changing the Number of Persons
 
-The multiple-person program was further extended to allow the number of persons to be changed after the initial input.
+In the final part, I extended the multiple-person program so that the user can change the number of persons after entering the initial data.
 
-The program:
+The program can increase or decrease the number of persons, keeps the existing information that still fits in the new allocation, asks for details of any newly added persons, and releases the old memory after resizing.
 
-- Takes the initial number of persons.
-- Stores information for each person.
-- Displays the current information.
-- Allows the user to change the number of persons.
-- Supports both increasing and decreasing the number of persons.
-- Retains the required existing information when resizing.
-- Releases dynamically allocated memory after use.
+## Files in the Repository
 
-## Repository Files
-
-- `MT26009_main.cpp` - Basic C++ program.
-- `MT26009_part3.cpp` - Implementation of Part 3.
-- `MT26009_part4.cpp` - Implementation of Part 4.
-- `MT26009_part5.cpp` - Implementation of Part 5.
-- `MT26009_build.sh` - Build script for Parts 3, 4, and 5.
-- `basicIO.cpp` - Supplied basic I/O implementation.
-- `basicIO.h` - Supplied basic I/O header file.
-- `syscall.S` - Supplied NASM assembly file for Linux system calls.
+- `MT26009_main.cpp` - Basic C++ program for Part 2.
+- `MT26009_part3.cpp` - Single-person implementation.
+- `MT26009_part4.cpp` - Multiple-person implementation.
+- `MT26009_part5.cpp` - Resizable multiple-person implementation.
+- `MT26009_build.sh` - Script used to build Parts 3, 4, and 5.
+- `basicIO.cpp` - Supplied I/O source file.
+- `basicIO.h` - Supplied I/O header file.
+- `syscall.S` - Supplied NASM system-call implementation.
 - `README.md` - Assignment documentation.
 
-## Building the Programs
+## How I Built It
 
-The programs are compiled into object files and linked with the supplied NASM assembly implementation.
+The C++ programs were compiled without the standard library and linked with the supplied NASM system-call implementation.
 
-The build script can be used as follows:
+The build script can be run in Linux/WSL with:
 
 ```bash
 chmod +x MT26009_build.sh
 ./MT26009_build.sh
 ```
 
-The build script builds:
-
-- Part 3
-- Part 4
-- Part 5
-
-Example commands used during development:
+The main commands used by the script are:
 
 ```bash
 nasm -f elf64 syscall.S -o syscall.o
@@ -116,28 +99,22 @@ g++ -nostdlib -no-pie syscall.o MT26009_part5.o -o MT26009_part5
 
 ## Testing
 
-The programs were compiled and tested in a Linux/WSL environment.
+I compiled and tested the programs in WSL.
 
-The following functionality was tested:
+I checked the following cases:
 
-- Taking a person's name and age.
-- Displaying entered information.
-- Confirming information.
-- Handling multiple persons.
-- Dynamically allocating memory.
+- Entering a person's name and age.
+- Rejecting invalid numeric input.
+- Confirming and rejecting the entered information.
+- Entering multiple persons.
+- Allocating memory according to the requested number of persons.
 - Increasing the number of persons.
 - Decreasing the number of persons.
-- Retaining existing information after resizing.
-- Releasing dynamically allocated memory after use.
-- Building all required parts successfully using the build script.
+- Keeping existing information after resizing.
+- Releasing allocated memory after use.
+- Building Parts 3, 4, and 5 successfully with the build script.
 
-The build script was successfully executed using:
-
-```bash
-./MT26009_build.sh
-```
-
-The output was:
+A successful build produced:
 
 ```text
 Building Part 3...
@@ -148,185 +125,49 @@ All parts built successfully.
 
 ## Git and GitHub
 
-Git and GitHub were used for version control throughout the assignment.
+I used Git to keep track of the changes made during development.
 
-The final repository contains two branches:
+The final repository contains these two branches:
 
-- `main` - Final integrated version containing the completed assignment.
-- `MT26009_part3` - Branch preserving the Part 3 implementation history.
+- `main` - Final integrated version of the assignment.
+- `MT26009_part3` - Part 3 development history.
 
-The work from Parts 4 and 5 was integrated into the final `main` branch before the repository was finalized.
+Parts 4 and 5 were integrated into `main` before finalizing the repository.
 
-The final repository status was verified using:
+The repository was checked with:
 
 ```bash
 git status
 git branch -a
 git log --oneline --decorate --graph --all
 ```
-
-The final working tree was clean, and the repository contained only the required branches.
 
 ## Generative AI Disclosure
 
-Generative AI was used as an assistance and learning tool during the development of this assignment.
+I used Generative AI during the development of this assignment as a learning and debugging aid.
 
-AI was used to help with:
+I used it mainly to understand the assignment requirements, learn unfamiliar C++ and Linux concepts, understand NASM system calls, debug compiler and linker errors, work through dynamic memory allocation, prepare build commands, use Git/GitHub, and plan testing.
 
-- Understanding the assignment requirements.
-- Understanding the implementation approach for each part.
-- Learning and understanding C++ concepts.
-- Understanding Linux system calls and NASM assembly.
-- Debugging compiler and linker errors.
-- Understanding dynamic memory allocation.
-- Understanding input handling.
-- Preparing and checking build commands.
-- Understanding Git and GitHub commands.
-- Testing and verifying the implementation.
-- Setting up the Linux/WSL development environment.
-- Preparing and improving the project documentation.
+I also used AI while preparing the README and organizing the submission.
 
-The use of AI was primarily for guidance, explanations, debugging assistance, and understanding the development process.
+The final code was reviewed by me, compiled and tested in WSL, and the GitHub repository and submission ZIP were checked before submission.
 
-## Representative AI Prompts and Questions
+## Examples of AI Questions I Used
 
-The following types of questions and prompts were used while developing the assignment.
-
-### Assignment and Implementation
+Some representative questions I asked while working on the assignment were:
 
 - "How should I start this assignment?"
-- "What are the steps required to complete this assignment?"
-- "What should I implement in the next part?"
 - "How should I implement the multiple-person functionality?"
-- "How can I dynamically change the number of persons?"
-- "How can existing information be retained when resizing?"
-- "How should this part of the program be tested?"
+- "How can I change the number of persons dynamically?"
+- "How can I retain existing information when resizing?"
+- "How do `syscall3` and `syscall6` work?"
+- "How do I compile and link this C++ program without the standard library?"
+- "Why am I getting this compiler or linker error?"
+- "What do the `-c`, `-fno-stack-protector`, `-nostdlib`, and `-no-pie` options do?"
+- "How do I assemble the `.S` file using NASM?"
+- "How do I create, switch, commit, push, and verify Git branches?"
+- "How should I test the final programs and submission ZIP?"
 
-### C++ and Technical Questions
+## Final Note
 
-- "How do I compile this C++ program?"
-- "Why am I getting this compiler error?"
-- "How can I resolve an undefined reference error?"
-- "How can dynamic memory allocation work in this implementation?"
-- "How should input handling and buffer management be implemented?"
-- "How do the supplied system call functions work?"
-- "How do I assemble the assembly source using NASM?"
-- "How do I link the program correctly?"
-
-### Compiler and Linker Errors
-
-AI was also used to understand and debug errors encountered during development, including:
-
-- `expected primary-expression before ']' token`
-- `ISO C++ forbids comparison between pointer and integer`
-- `undefined reference to 'operator new[](unsigned long)'`
-- `undefined reference to 'operator delete[](void*)'`
-- `undefined reference to '__cxa_throw_bad_array_new_length'`
-- `undefined reference to '__gxx_personality_v0'`
-- Errors related to `syscall3` and `syscall6`
-
-### Build Commands and Compiler Flags
-
-Questions were asked about commands and flags such as:
-
-```bash
-g++ -c
-g++ -fno-stack-protector
-g++ -nostdlib
-g++ -no-pie
-nasm -f elf64
-```
-
-This included understanding:
-
-- The purpose of the `-c` flag.
-- Why `-fno-stack-protector` was used.
-- The purpose of `-nostdlib`.
-- The purpose of `-no-pie`.
-- How NASM produces an object file.
-
-### Git and GitHub
-
-AI assistance was used to understand Git and GitHub operations such as:
-
-- Checking the current branch.
-- Creating and switching branches.
-- Committing and pushing changes.
-- Checking whether the working tree is clean.
-- Updating the local branch from the remote repository.
-- Removing unnecessary branches.
-- Verifying the final branch structure.
-- Checking ignored build files.
-
-Commands used during repository management included:
-
-```bash
-git status
-git branch -a
-git branch -vv
-git switch main
-git switch MT26009_part3
-git add
-git commit
-git push
-git pull --ff-only
-git fetch --prune
-git check-ignore -v
-git log --oneline --decorate --graph --all
-```
-
-### Linux and WSL
-
-AI was also used for guidance related to setting up and using the Linux development environment.
-
-This included:
-
-- Setting up and using WSL.
-- Installing the required build tools.
-- Installing `g++`.
-- Installing NASM.
-- Installing Git.
-- Making the build script executable.
-- Running the build script.
-- Checking the installed tool versions.
-
-Commands used included:
-
-```bash
-sudo apt update
-sudo apt install -y build-essential nasm git
-
-chmod +x MT26009_build.sh
-./MT26009_build.sh
-
-g++ --version
-nasm -v
-git --version
-bash --version
-```
-
-### Testing and Submission
-
-AI assistance was used for guidance on:
-
-- Identifying suitable test cases.
-- Testing the different program parts.
-- Verifying the build script.
-- Checking generated executables and object files.
-- Verifying ignored build files.
-- Checking the final Git repository status.
-- Creating and verifying the final ZIP submission.
-
-Commands used during verification included:
-
-```bash
-git status
-git branch -a
-git check-ignore -v MT26009_part3 MT26009_part3.o MT26009_part4 MT26009_part5
-```
-
-## AI Assistance Summary
-
-Generative AI was used for learning, guidance, debugging, implementation assistance, testing guidance, Git/GitHub support, Linux/WSL setup, and documentation.
-
-The final programs were compiled and tested in a Linux/WSL environment before finalizing the repository. The final repository state, build process, source files, and submission contents were also reviewed before submission.
+This repository contains the source files, build script, supplied files, and documentation used for the assignment. The final version was compiled, tested, and checked before submission.
