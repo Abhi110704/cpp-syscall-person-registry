@@ -2,11 +2,18 @@
 
 A low-level C++ person-information program built without the standard library, using Linux system calls and NASM assembly.
 
-## About This Project
+## About
 
 This repository contains a set of progressively extended person-information programs, from a single record to a dynamically resizable collection.
 
 I built this project using C++, Linux system calls, NASM assembly, dynamic memory allocation, input handling, and Git/GitHub. I used WSL as the Linux environment to compile and test the programs.
+
+**Key features:**
+- C++ compiled without the standard library (`-nostdlib`), linked with NASM system-call code
+- Input handling and validation for names, ages, and confirmation prompts
+- Dynamic memory allocation for multiple person records
+- Resizing the collection up or down while preserving existing records
+- Build script for Linux/WSL
 
 ## What I Implemented
 
