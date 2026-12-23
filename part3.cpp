@@ -1,4 +1,3 @@
-// Roll No.: MT26009
 // Name: Abhiyanshu Anand
 
 extern "C" long syscall3(long number, long arg1, long arg2, long arg3);

@@ -59,11 +59,11 @@ The program can increase or decrease the number of persons, keeps the existing i
 
 ## Files in the Repository
 
-- `MT26009_main.cpp` - Basic C++ program for Part 2.
-- `MT26009_part3.cpp` - Single-person implementation.
-- `MT26009_part4.cpp` - Multiple-person implementation.
-- `MT26009_part5.cpp` - Resizable multiple-person implementation.
-- `MT26009_build.sh` - Script used to build Parts 3, 4, and 5.
+- `main.cpp` - Basic C++ program for Part 2.
+- `part3.cpp` - Single-person implementation.
+- `part4.cpp` - Multiple-person implementation.
+- `part5.cpp` - Resizable multiple-person implementation.
+- `build.sh` - Script used to build Parts 3, 4, and 5.
 - `basicIO.cpp` - Supplied I/O source file.
 - `basicIO.h` - Supplied I/O header file.
 - `syscall.S` - Supplied NASM system-call implementation.
@@ -76,8 +76,8 @@ The C++ programs were compiled without the standard library and linked with the 
 The build script can be run in Linux/WSL with:
 
 ```bash
-chmod +x MT26009_build.sh
-./MT26009_build.sh
+chmod +x build.sh
+./build.sh
 ```
 
 The main commands used by the script are:
@@ -85,14 +85,14 @@ The main commands used by the script are:
 ```bash
 nasm -f elf64 syscall.S -o syscall.o
 
-g++ -c -fno-stack-protector MT26009_part3.cpp -o MT26009_part3.o
-g++ -nostdlib -no-pie syscall.o MT26009_part3.o -o MT26009_part3
+g++ -c -fno-stack-protector part3.cpp -o part3.o
+g++ -nostdlib -no-pie syscall.o part3.o -o part3
 
-g++ -c -fno-stack-protector MT26009_part4.cpp -o MT26009_part4.o
-g++ -nostdlib -no-pie syscall.o MT26009_part4.o -o MT26009_part4
+g++ -c -fno-stack-protector part4.cpp -o part4.o
+g++ -nostdlib -no-pie syscall.o part4.o -o part4
 
-g++ -c -fno-stack-protector MT26009_part5.cpp -o MT26009_part5.o
-g++ -nostdlib -no-pie syscall.o MT26009_part5.o -o MT26009_part5
+g++ -c -fno-stack-protector part5.cpp -o part5.o
+g++ -nostdlib -no-pie syscall.o part5.o -o part5
 ```
 
 ## Testing
@@ -128,7 +128,7 @@ I used Git to keep track of the changes made during development.
 The final repository contains these two branches:
 
 - `main` - Final integrated version of the project.
-- `MT26009_part3` - Part 3 development history.
+- `part3` - Part 3 development history.
 
 Parts 4 and 5 were integrated into `main` before finalizing the repository.
 
