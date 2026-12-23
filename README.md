@@ -1,14 +1,12 @@
-# OOPD Assignment 1
+# C++ Syscall Person Registry
 
-**Name:** Abhiyanshu Anand  
-**Roll Number:** MT26009  
-**Course:** Object-Oriented Programming and Design (OOPD)
+A low-level C++ person-information program built without the standard library, using Linux system calls and NASM assembly.
 
-## About This Assignment
+## About This Project
 
-This repository contains my work for Assignment 1 of Object-Oriented Programming and Design (OOPD).
+This repository contains a set of progressively extended person-information programs, from a single record to a dynamically resizable collection.
 
-I worked on the assignment using C++, Linux system calls, NASM assembly, dynamic memory allocation, input handling, and Git/GitHub. I used WSL as the Linux environment to compile and test the programs.
+I built this project using C++, Linux system calls, NASM assembly, dynamic memory allocation, input handling, and Git/GitHub. I used WSL as the Linux environment to compile and test the programs.
 
 ## What I Implemented
 
@@ -69,7 +67,7 @@ The program can increase or decrease the number of persons, keeps the existing i
 - `basicIO.cpp` - Supplied I/O source file.
 - `basicIO.h` - Supplied I/O header file.
 - `syscall.S` - Supplied NASM system-call implementation.
-- `README.md` - Assignment documentation.
+- `README.md` - Project documentation.
 
 ## How I Built It
 
@@ -129,7 +127,7 @@ I used Git to keep track of the changes made during development.
 
 The final repository contains these two branches:
 
-- `main` - Final integrated version of the assignment.
+- `main` - Final integrated version of the project.
 - `MT26009_part3` - Part 3 development history.
 
 Parts 4 and 5 were integrated into `main` before finalizing the repository.
@@ -144,19 +142,19 @@ git log --oneline --decorate --graph --all
 
 ## Generative AI Disclosure
 
-I used Generative AI during the development of this assignment as a learning and debugging aid.
+I used Generative AI during the development of this project as a learning and debugging aid.
 
-I used it mainly to understand the assignment requirements, learn unfamiliar C++ and Linux concepts, understand NASM system calls, debug compiler and linker errors, work through dynamic memory allocation, prepare build commands, use Git/GitHub, and plan testing.
+I used it mainly to understand the project requirements, learn unfamiliar C++ and Linux concepts, understand NASM system calls, debug compiler and linker errors, work through dynamic memory allocation, prepare build commands, use Git/GitHub, and plan testing.
 
-I also used AI while preparing the README and organizing the submission.
+I also used AI while preparing the README and organizing the repository.
 
-The final code was reviewed by me, compiled and tested in WSL, and the GitHub repository and submission ZIP were checked before submission.
+The final code was reviewed by me, compiled and tested in WSL, and the GitHub repository was checked before publishing.
 
 ## Examples of AI Questions I Used
 
-Some representative questions I asked while working on the assignment were:
+Some representative questions I asked while working on the project were:
 
-- "How should I start this assignment?"
+- "How should I start this project?"
 - "How should I implement the multiple-person functionality?"
 - "How can I change the number of persons dynamically?"
 - "How can I retain existing information when resizing?"
@@ -166,8 +164,8 @@ Some representative questions I asked while working on the assignment were:
 - "What do the `-c`, `-fno-stack-protector`, `-nostdlib`, and `-no-pie` options do?"
 - "How do I assemble the `.S` file using NASM?"
 - "How do I create, switch, commit, push, and verify Git branches?"
-- "How should I test the final programs and submission ZIP?"
+- "How should I test the final programs?"
 
 ## Final Note
 
-This repository contains the source files, build script, supplied files, and documentation used for the assignment. The final version was compiled, tested, and checked before submission.
+This repository contains the source files, build script, supplied files, and documentation for the project. The final version was compiled, tested, and checked before publishing.
